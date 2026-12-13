@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "zevectra": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/zevectra-mcp/src/server.js"
+      ],
+      "env": {
+        "ZEVECTRA_API_URL": "http://127.0.0.1:8787"
+      }
+    }
+  }
+}
