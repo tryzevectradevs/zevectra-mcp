@@ -13,6 +13,6 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.12.1",
     "zod": "3.24.2",
-    "zevectra-sdk": "git+https://github.com/tryzevectradevs/zevectra-sdk.git#c60cba01185d8fb6291e84389eef26b50f406859"
+    "zevectra-sdk": "git+https://github.com/tryzevectradevs/zevectra-sdk.git#64bdb4e48397c31ee220b0140abfc346ce5ad426"
   }
 }
