@@ -9,6 +9,6 @@ export function toolsFor(client,{writes=false}={}){
     tool('get_reservation_status','Read simulated commitment status.',id,x=>client.status(x.id)),
     tool('verify_commitment','Check whether a simulated reservation is active.',id,async x=>{const r=await client.status(x.id);return {id:x.id,active:r.status==='reserved',status:r.status,mode:'simulation'};})
   ];
-  if(writes)list.push(tool('create_simulated_reservation','Create a reservation in the simulation only.',input,x=>client.reserve(x),false),tool('release_simulated_reservation','Release a simulated reservation.',id,x=>client.release(x.id),false),tool('settle_simulated_reservation','Consume simulated capacity only; no money moves.',id,x=>client.settle(x.id),false));
+  if(writes)list.push(tool('create_simulated_reservation','Create a reservation in the simulation only.',{...input,idempotencyKey:z.string().regex(/^[a-zA-Z0-9._:-]{1,100}$/)},({idempotencyKey,...x})=>client.reserve(x,{idempotencyKey}),false),tool('release_simulated_reservation','Release a simulated reservation.',id,x=>client.release(x.id),false),tool('settle_simulated_reservation','Consume simulated capacity only; no money moves.',id,x=>client.settle(x.id),false));
   return list;
 }
